@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Misi Penyelamatan Negeri Kombinatoria</title>
+<meta name="claude:search" content="Game edukasi petualangan RPG 2D untuk belajar pencacahan matematika kelas XII: aturan penjumlahan, aturan perkalian, permutasi, kombinasi, dan soal gabungan. Pemain menggerakkan karakter di peta, menjawab soal pilihan ganda dan teka-teki, memakai petunjuk, mengumpulkan kristal, skor, dan predikat akhir.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--card:#fffdf5;--ink:#2b2250;--ok:#2fb344;--bad:#e5484d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#2a2350;--ink:#f5f0ff}}
+:root[data-theme="dark"]{--card:#2a2350;--ink:#f5f0ff}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:#3b2d7a;min-height:100vh;transition:background .6s}
+#wrap{max-width:820px;margin:0 auto;padding:10px}
+.hud{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(0,0,0,.4);color:#fff;border-radius:16px;padding:8px 12px;font-weight:bold;font-size:15px}
+.hud span{background:rgba(255,255,255,.15);padding:3px 10px;border-radius:12px}
+.hud button{margin-left:auto;background:none;border:0;font-size:20px;cursor:pointer}
+.bar{height:14px;background:rgba(0,0,0,.3);border-radius:9px;margin:8px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffc83d,#ff7a59);width:0;transition:width .6s}
+.scene{text-align:center;font-size:32px;padding:6px;letter-spacing:6px;overflow:hidden;white-space:nowrap}
+.scene b{display:inline-block;animation:fl 3s ease-in-out infinite}.scene b:nth-child(2n){animation-delay:.8s}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.card{background:var(--card);border-radius:22px;padding:16px;margin:10px 0;box-shadow:0 6px 0 rgba(0,0,0,.25);animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h1{font-size:clamp(24px,6vw,40px);text-align:center;color:#fff;text-shadow:0 4px 0 #0005;margin:.3em 0}
+h2,h3{margin:.3em 0}p{line-height:1.5;margin:.5em 0}
+.btn{background:linear-gradient(#ffd75e,#ffb020);color:#4a2d00;border:0;border-bottom:5px solid #c47f00;border-radius:16px;padding:11px 20px;font:bold 16px inherit;font-family:inherit;cursor:pointer;margin:5px 3px}
+.btn:active{transform:translateY(3px);border-bottom-width:2px}.btn.alt{background:linear-gradient(#b9a7ff,#8b72f0);color:#fff;border-bottom-color:#5a43b8}
+.hero{font-size:76px;text-align:center;animation:hop 1.2s infinite}
+@keyframes hop{50%{transform:translateY(-12px) rotate(6deg)}}
+.world{--t:min(10vw,58px);display:grid;grid-template-columns:repeat(9,var(--t));justify-content:center;border-radius:18px;overflow:hidden;border:4px solid #0004}
+.tl{width:var(--t);height:var(--t);display:flex;align-items:center;justify-content:center;font-size:calc(var(--t)*.62);position:relative}
+.tl.n{background:rgba(255,255,255,.35);border-radius:50%;animation:pop 1.6s infinite}
+.tl.lk{filter:grayscale(1) brightness(.7)}
+.me{position:absolute;font-size:calc(var(--t)*.75);animation:hop 1s infinite;z-index:2}
+.pad{display:grid;grid-template-columns:repeat(3,62px);gap:6px;justify-content:center;margin:10px auto}
+.pad button{height:56px;font-size:24px;border-radius:14px;border:0;border-bottom:4px solid #5a43b8;background:#8b72f0;color:#fff;cursor:pointer}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{background:#fff;color:#2b2250;border:3px solid #cfc6ff;border-radius:14px;padding:12px;font:bold 17px inherit;font-family:inherit;text-align:left;cursor:pointer}
+.opt:hover:not(:disabled){border-color:#8b72f0;background:#f3efff}
+.opt.good{background:#c9f5d1;border-color:var(--ok);animation:pop .5s}
+.opt.wrong{background:#ffd5d6;border-color:var(--bad);animation:shk .5s}
+@keyframes pop{50%{transform:scale(1.07)}}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{margin-top:12px;padding:12px;border-radius:14px;line-height:1.5}
+.fb.g{background:#d7f7dc;color:#124d1c}.fb.r{background:#ffe1e1;color:#6a1114}.fb.h{background:#fff3c4;color:#5a4300}
+.ex{background:#efe9ff;color:#2b2250;border-radius:14px;padding:12px;margin:10px 0;border-left:6px solid #8b72f0}
+.fly{position:fixed;font-size:28px;pointer-events:none;animation:up 1.4s forwards;z-index:9}
+@keyframes up{to{transform:translateY(-220px) rotate(40deg);opacity:0}}
+.stat{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;text-align:center}
+.stat div{background:#efe9ff;color:#2b2250;border-radius:14px;padding:10px 14px;min-width:110px}.stat b{font-size:26px;display:block}
+.pill{display:inline-block;background:#ffe7a3;color:#4a2d00;border-radius:12px;padding:2px 10px;font-weight:bold;font-size:14px}
+.msg{text-align:center;color:#fff;font-weight:bold;min-height:24px}
+.badge{font-size:64px;text-align:center;animation:pop 1s infinite}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div class="hud" id="hud"></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="scene" id="scene"></div>
+<div id="app"></div>
+</div>
+<script>
+const L=[
+{n:"Hutan Aturan Penjumlahan",e:"🌳",dec:"🌳🦋🍄🐿️🌲",bg:"linear-gradient(#8fe36b,#2e7d4f)",k:"Kristal Hijau",
+s:"<b>Aturan penjumlahan</b>: jika suatu pekerjaan dapat dilakukan dengan <b>cara A atau cara B</b> (tidak bisa keduanya sekaligus) dan ada m cara untuk A serta n cara untuk B, maka totalnya <b>m + n</b> cara. Kata kunci: “atau”. Jika ada anggota yang dihitung dua kali, kurangi dengan irisannya.",
+ex:["Di sebuah kantin ada 4 menu nasi dan 3 menu mi. Berapa pilihan jika kamu memesan satu menu saja?","Langkah 1: pilih nasi atau mi (tidak keduanya). Langkah 2: 4 + 3 = 7 pilihan."],
+q:[["Gerbang hutan punya 4 jalan kiri dan 3 jalan kanan. Kamu hanya boleh memilih satu jalan. Banyak pilihan jalan adalah ...","7",["12","1","3"],"Memilih kiri ATAU kanan, jadi dijumlahkan.","1) Jalan kiri 4 cara, jalan kanan 3 cara.<br>2) Karena hanya memilih satu jalan, gunakan aturan penjumlahan: 4 + 3 = 7."],
+["Kantin sekolah menyediakan 5 menu nasi, 4 menu mi, dan 3 menu roti. Jika kamu memesan satu menu, banyak pilihannya adalah ...","12",["60","9","15"],"Satu menu saja berarti pilih nasi ATAU mi ATAU roti.","1) Nasi 5, mi 4, roti 3.<br>2) Satu menu: 5 + 4 + 3 = 12."],
+["Perpustakaan memiliki 12 buku matematika, 8 buku fisika, dan 5 buku kimia. Banyak cara memilih satu buku adalah ...","25",["480","20","13"],"Hanya satu buku, jadi tidak ada tahap yang bertingkat.","1) Pilih matematika atau fisika atau kimia.<br>2) 12 + 8 + 5 = 25 cara."],
+["🧩 Teka-teki: Gerbang meminta satu simbol, yaitu huruf vokal (a, i, u, e, o) atau angka genap satu digit (0, 2, 4, 6, 8). Banyak simbol yang bisa dipilih adalah ...","10",["25","5","9"],"Hitung banyak huruf vokal dan banyak angka genap, apakah ada yang sama?","1) Vokal ada 5, angka genap ada 5.<br>2) Tidak ada simbol yang sama, jadi 5 + 5 = 10."],
+["🧩 Teka-teki: Berapa banyak bilangan asli dari 1 sampai 20 yang merupakan kelipatan 4 atau kelipatan 5?","8",["9","10","11"],"Ada bilangan yang masuk dua kelompok sekaligus. Jangan dihitung dua kali!","1) Kelipatan 4: 4, 8, 12, 16, 20 (5 bilangan).<br>2) Kelipatan 5: 5, 10, 15, 20 (4 bilangan).<br>3) Bilangan 20 terhitung dua kali, maka 5 + 4 − 1 = 8."]]},
+{n:"Jembatan Aturan Perkalian",e:"🌉",dec:"🌉🐟🌊🪷🐸",bg:"linear-gradient(#7fd8ff,#2a74d9)",k:"Kristal Biru",
+s:"<b>Aturan perkalian</b>: jika suatu pekerjaan terdiri dari <b>tahap-tahap yang berurutan</b>, tahap 1 ada m cara dan tahap 2 ada n cara, maka totalnya <b>m × n</b> cara. Kata kunci: “dan”, “kemudian”. Jika ada syarat tanpa pengulangan, pilihan tiap tahap berkurang.",
+ex:["Ada 3 baju dan 2 celana. Berapa kemungkinan pasangan baju dan celana?","Langkah 1: pilih baju (3 cara) DAN celana (2 cara). Langkah 2: 3 × 2 = 6 pasangan."],
+q:[["Untuk menyeberangi jembatan, Dina memilih 1 dari 4 baju dan 1 dari 3 celana. Banyak pasangan pakaian adalah ...","12",["7","1","24"],"Memilih baju DAN celana, dua tahap yang berurutan.","1) Baju 4 cara, celana 3 cara.<br>2) Kedua dipilih, gunakan perkalian: 4 × 3 = 12."],
+["Sebuah paket menu terdiri dari 1 makanan (3 pilihan), 1 minuman (5 pilihan), dan 1 pencuci mulut (2 pilihan). Banyak paket menu berbeda adalah ...","30",["10","15","25"],"Tiga tahap berurutan: makanan, minuman, pencuci mulut.","1) 3 × 5 × 2.<br>2) 3 × 5 = 15, lalu 15 × 2 = 30 paket."],
+["Kode gembok jembatan terdiri dari 3 angka (0 sampai 9) dan angka boleh berulang. Banyak kode yang mungkin adalah ...","1.000",["720","30","100"],"Boleh berulang artinya tiap posisi punya 10 pilihan yang sama.","1) Posisi pertama 10, kedua 10, ketiga 10.<br>2) 10 × 10 × 10 = 1.000 kode."],
+["Dari angka 1, 2, 3, 4, 5 akan disusun bilangan 3 angka berbeda (tanpa pengulangan). Banyak bilangan yang terbentuk adalah ...","60",["125","15","10"],"Setelah satu angka dipakai, pilihan untuk posisi berikutnya berkurang 1.","1) Ratusan 5 pilihan.<br>2) Puluhan 4 pilihan (satu angka sudah terpakai).<br>3) Satuan 3 pilihan.<br>4) 5 × 4 × 3 = 60."],
+["🧩 Teka-teki: Dari angka 1, 2, 3, 4, 5 disusun bilangan genap 3 angka berbeda. Banyaknya adalah ...","24",["60","30","12"],"Isi dulu posisi yang punya syarat khusus, yaitu satuan harus genap.","1) Satuan harus genap: 2 atau 4, jadi 2 pilihan.<br>2) Ratusan: sisa 4 angka, jadi 4 pilihan.<br>3) Puluhan: sisa 3 angka, jadi 3 pilihan.<br>4) 2 × 4 × 3 = 24."]]},
+{n:"Gua Permutasi",e:"🕳️",dec:"🦇💎🪨🔦🕯️",bg:"linear-gradient(#8a7fa8,#2b2447)",k:"Kristal Ungu",
+s:"<b>Permutasi</b> = menyusun objek dengan <b>memperhatikan urutan</b>.<br>• n! = n × (n−1) × … × 1<br>• Permutasi n objek diambil r: <b>P(n,r) = n! / (n−r)!</b><br>• Ada unsur sama: <b>n! / (k₁! × k₂! …)</b><br>• Susunan melingkar: <b>(n−1)!</b>",
+ex:["Berapa susunan 3 huruf berbeda dari huruf A, B, C, D, E (P(5,3))?","Langkah 1: P(5,3) = 5!/(5−3)! = 5!/2!. Langkah 2: 5 × 4 × 3 = 60."],
+q:[["Lima simbol rahasia berbeda disusun berjajar untuk membuka pintu gua. Banyak susunan yang mungkin adalah ...","120",["25","60","24"],"Semua simbol dipakai dan urutan penting: itu n!.","1) 5 simbol disusun semuanya.<br>2) 5! = 5 × 4 × 3 × 2 × 1 = 120."],
+["Nilai dari P(6,2) adalah ...","30",["15","12","36"],"Gunakan P(n,r) = n!/(n−r)!.","1) P(6,2) = 6!/4!.<br>2) = 6 × 5 = 30."],
+["Banyak susunan huruf berbeda dari kata “BUKU” adalah ...","12",["24","6","4"],"Ada huruf yang sama (U muncul dua kali), jadi dibagi faktorial banyaknya.","1) 4 huruf, huruf U ada 2.<br>2) 4!/2! = 24/2 = 12 susunan."],
+["Dari 7 siswa dipilih ketua, sekretaris, dan bendahara (jabatan berbeda). Banyak susunan pengurus adalah ...","210",["35","343","21"],"Jabatan berbeda berarti urutan penting.","1) Ini P(7,3).<br>2) 7 × 6 × 5 = 210."],
+["🧩 Teka-teki: Lima petualang duduk mengelilingi meja bundar. Banyak cara duduk yang berbeda adalah ...","24",["120","60","12"],"Pada susunan melingkar, satu orang dijadikan patokan posisi.","1) Rumus siklis: (n−1)!.<br>2) (5−1)! = 4! = 24 cara."]]},
+{n:"Kastil Kombinasi",e:"🏰",dec:"🏰🐉🛡️⚔️👑",bg:"linear-gradient(#ffb08a,#b04a8f)",k:"Kristal Merah",
+s:"<b>Kombinasi</b> = memilih objek <b>tanpa memperhatikan urutan</b>.<br><b>C(n,r) = n! / (r! × (n−r)!)</b><br>Sifat: C(n,r) = C(n,n−r). Jika ada beberapa kelompok yang dipilih sekaligus, kalikan hasil kombinasi tiap kelompok.",
+ex:["Dari 5 orang dipilih 2 orang sebagai tim. Berapa banyak cara?","Langkah 1: C(5,2) = 5!/(2! × 3!). Langkah 2: (5 × 4)/(2 × 1) = 10 cara."],
+q:[["Nilai dari C(5,2) adalah ...","10",["20","5","25"],"Urutan tidak penting, jadi hasil permutasi dibagi r!.","1) C(5,2) = 5!/(2! × 3!).<br>2) = (5 × 4)/2 = 10."],
+["Dari 7 prajurit akan dipilih 3 orang untuk tim penyelamat (tanpa jabatan). Banyak cara memilihnya adalah ...","35",["210","21","343"],"Tim tanpa jabatan berarti urutan tidak penting.","1) C(7,3) = 7!/(3! × 4!).<br>2) = (7 × 6 × 5)/(3 × 2 × 1) = 210/6 = 35."],
+["Dari 6 siswa putra dan 4 siswa putri akan dipilih 2 putra dan 2 putri untuk tim. Banyak cara memilih adalah ...","90",["210","21","30"],"Pilih putra DAN putri, jadi hasil kedua kombinasi dikalikan.","1) Putra: C(6,2) = 15.<br>2) Putri: C(4,2) = 6.<br>3) 15 × 6 = 90."],
+["Sepuluh orang saling berjabat tangan, setiap dua orang berjabat tangan sekali. Banyak jabat tangan adalah ...","45",["90","100","20"],"Jabat tangan A dengan B sama dengan B dengan A, jadi urutan tidak penting.","1) Pilih 2 dari 10: C(10,2).<br>2) (10 × 9)/2 = 45."],
+["🧩 Teka-teki: Dari 9 orang dipilih 4 orang untuk tim, tetapi Budi harus selalu ikut. Banyak cara memilih tim adalah ...","56",["126","70","84"],"Karena Budi sudah pasti terpilih, tinggal mengisi sisa tempat dari sisa orang.","1) Budi pasti ikut, sisa 3 tempat dari 8 orang.<br>2) C(8,3) = (8 × 7 × 6)/6 = 56."]]},
+{n:"Istana Tantangan Final",e:"🛕",dec:"🛕✨🔮🌟👑",bg:"linear-gradient(#ffe27a,#e07a1f)",k:"Kristal Emas",
+s:"Saatnya melawan Penjaga Kristal! Pilih alat yang tepat:<br>• “atau” → <b>jumlahkan</b><br>• “dan / tahap berurutan” → <b>kalikan</b><br>• urutan penting → <b>permutasi</b><br>• urutan tidak penting → <b>kombinasi</b><br>• “paling sedikit” → sering lebih mudah memakai <b>total − kebalikan</b>.",
+ex:["Dari kota A ke B ada 2 jalan, dari B ke C ada 3 jalan. Banyak rute A ke C lewat B?","Langkah 1: dua tahap berurutan. Langkah 2: 2 × 3 = 6 rute."],
+q:[["Dari kota A ke kota C ada 2 jalan langsung. Selain itu, dari A ke B ada 3 jalan dan dari B ke C ada 4 jalan. Banyak rute dari A ke C adalah ...","14",["12","9","24"],"Rute lewat B (bertahap) dan rute langsung adalah dua pilihan yang berbeda.","1) Lewat B: 3 × 4 = 12 (perkalian).<br>2) Langsung: 2.<br>3) Pilihan A ATAU B: 12 + 2 = 14."],
+["Empat siswa berfoto berjajar. Rina dan Sari harus selalu berdampingan. Banyak susunan foto adalah ...","12",["24","6","48"],"Anggap Rina dan Sari sebagai satu blok, lalu ingat blok itu bisa tertukar posisi.","1) Blok (Rina+Sari) dan 2 siswa lain: 3 objek, 3! = 6.<br>2) Di dalam blok, Rina-Sari bisa bertukar: 2! = 2.<br>3) 6 × 2 = 12."],
+["Dari 5 buku matematika dan 4 buku fisika akan dipilih 2 buku matematika dan 1 buku fisika. Banyak cara memilih adalah ...","40",["90","20","54"],"Memilih tanpa urutan, dua kelompok dipilih sekaligus.","1) Matematika: C(5,2) = 10.<br>2) Fisika: C(4,1) = 4.<br>3) 10 × 4 = 40."],
+["Kode pintu istana terdiri dari 2 huruf berbeda dari {A, B, C, D, E} (urutan penting) diikuti 2 angka dari 1 sampai 9 yang boleh berulang. Banyak kode adalah ...","1.620",["405","900","1.800"],"Huruf berbeda berarti permutasi, angka boleh berulang berarti tiap posisi 9 pilihan.","1) Huruf: P(5,2) = 5 × 4 = 20.<br>2) Angka: 9 × 9 = 81.<br>3) 20 × 81 = 1.620."],
+["🧩 Teka-teki: Dari 6 siswa putra dan 4 siswa putri dipilih 3 orang, dengan paling sedikit 1 putri. Banyak cara memilih adalah ...","100",["120","20","80"],"Hitung semua kemungkinan, lalu kurangi yang tidak boleh (tanpa putri sama sekali).","1) Semua pilihan: C(10,3) = 120.<br>2) Tanpa putri (semua putra): C(6,3) = 20.<br>3) 120 − 20 = 100."]]}
+];
+const N=[[1,3],[3,1],[5,3],[7,1],[8,3]],W=9,H=5;
+const S={pts:0,ok:0,bad:0,open:0,done:[],ft:[0,0,0,0,0],c:0,i:0,tried:false,o:[],mute:false,x:0,y:2,mode:"",hint:false};
+const $=id=>document.getElementById(id);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nodeAt=(x,y)=>N.findIndex(n=>n[0]==x&&n[1]==y);
+let ac;
+function snd(t){if(S.mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const seq={ok:[523,659,784],bad:[260,180],pts:[880,1175],lvl:[523,659,784,1047,1319],tap:[440],st:[330]}[t];seq.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=t=="bad"?"sawtooth":"triangle";o.frequency.value=f;g.gain.value=.1;o.connect(g);g.connect(ac.destination);const s=ac.currentTime+k*.12;o.start(s);g.gain.exponentialRampToValueAtTime(.001,s+.2);o.stop(s+.22)})}catch(e){}}
+function fly(em){for(let k=0;k<8;k++){const d=document.createElement("div");d.className="fly";d.textContent=em;d.style.left=(15+Math.random()*70)+"vw";d.style.top=(50+Math.random()*30)+"vh";d.style.animationDelay=(k*.08)+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}}
+function hud(){const p=S.done.length*20+(S.mode=="q"?S.i*4:0);$("hud").innerHTML=`<span>⭐ ${S.pts}</span><span>💎 ${S.done.length}/5</span><span>Level ${Math.min(S.done.length+1,5)}/5</span><button onclick="S.mute=!S.mute;hud()" aria-label="Suara">${S.mute?"🔇":"🔊"}</button>`;$("pb").style.width=p+"%"}
+function scene(l){$("scene").innerHTML=(l==null?"🌳🌉🕳️🏰🛕":L[l].dec).match(/\p{Extended_Pictographic}\uFE0F?/gu).map(x=>`<b>${x}</b>`).join("");document.body.style.background=l==null?"linear-gradient(#5b3fc9,#2a1c6b)":L[l].bg}
+function title(){S.mode="t";hud();scene();$("app").innerHTML=`<h1>🔮 MISI PENYELAMATAN NEGERI KOMBINATORIA 🔮</h1><div class="card"><div class="hero">🤠</div><p>👑 <b>Raja Kombinatoria:</b> “Wahai petualang! Kristal Logika hilang dan pecah menjadi 5 kristal yang tersebar di negeriku. Jelajahi hutan, jembatan, gua, kastil, dan istana. Pecahkan tantangan pencacahan untuk mengambilnya kembali!”</p><p style="text-align:center"><button class="btn" onclick="snd('tap');world()">▶ Mulai Misi</button></p></div>`}
+function world(m){S.mode="w";hud();scene();let g="";for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=nodeAt(x,y);const bg=["#8fd36b","#a4d96a","#8fd7ea","#c8b6e8","#f2d98a"][Math.floor(x/2)>4?4:Math.floor(x/2)];const dc=["🌲","🌸","","🍄","","🌿","",""][(x*7+y*3)%8];g+=`<div class="tl ${k>=0?"n":""} ${k>S.open?"lk":""}" style="background:${k>=0?"":bg}">${k>=0?(S.done.includes(k)?"✅":L[k].e):dc}${S.x==x&&S.y==y?`<span class="me">🤠</span>`:""}</div>`}$("app").innerHTML=`<div class="card"><h3>🗺️ Peta Negeri Kombinatoria</h3><p>Gerakkan petualang ke lokasi bercahaya (tombol panah, WASD, atau D-pad). Lokasi terbuka berurutan.</p><div class="world">${g}</div><div class="msg" style="color:inherit" id="msg">${m||"Petualang siap berjalan!"}</div><div class="pad"><span></span><button onclick="mv(0,-1)">⬆️</button><span></span><button onclick="mv(-1,0)">⬅️</button><button onclick="enter()" title="Masuk">🚪</button><button onclick="mv(1,0)">➡️</button><span></span><button onclick="mv(0,1)">⬇️</button><span></span></div></div>`}
+function mv(dx,dy){if(S.mode!="w")return;const x=S.x+dx,y=S.y+dy;if(x<0||y<0||x>=W||y>=H)return;const k=nodeAt(x,y);if(k>S.open){snd("bad");$("msg").textContent="🔒 Selesaikan wilayah sebelumnya dulu!";return}S.x=x;S.y=y;snd("st");if(k>=0&&!S.done.includes(k)){world();setTimeout(()=>intro(k),300)}else world(k>=0?"✅ Wilayah ini sudah selesai.":"")}
+function enter(){const k=nodeAt(S.x,S.y);if(k>=0&&!S.done.includes(k)&&k<=S.open)intro(k);else{snd("bad");$("msg").textContent="Berdirilah di lokasi bercahaya untuk masuk."}}
+document.addEventListener("keydown",e=>{const m={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]}[e.key];if(S.mode=="w"){if(m){e.preventDefault();mv(...m)}else if(e.key=="Enter")enter()}});
+function intro(k){S.c=k;S.i=0;S.mode="i";snd("tap");hud();scene(k);const l=L[k];$("app").innerHTML=`<div class="card"><span class="pill">Level ${k+1} · ${l.k}</span><h2>${l.e} ${l.n}</h2><h3>📖 Ringkasan Materi</h3><p>${l.s}</p><div class="ex"><b>Contoh soal:</b> ${l.ex[0]}<br><b>Pembahasan:</b> ${l.ex[1]}</div><p style="text-align:center"><button class="btn alt" onclick="world()">⬅ Peta</button><button class="btn" onclick="ask()">Mulai Tantangan ⚔️</button></p></div>`}
+function ask(){S.mode="q";S.tried=false;const k=S.c,q=L[k].q[S.i];S.o=sh([q[1],...q[2]]);hud();scene(k);$("app").innerHTML=`<div class="card"><span class="pill">Level ${k+1} · Soal ${S.i+1} dari 5</span><h2 style="font-size:20px;margin-top:10px">${q[0]}</h2><div class="opts">${S.o.map((o,x)=>`<button class="opt" onclick="pick(${x})">${"ABCD"[x]}. ${o}</button>`).join("")}</div><p><button class="btn alt" id="hb" onclick="hint()">💡 Petunjuk</button></p><div id="fb"></div></div>`}
+function hint(){snd("tap");$("fb").innerHTML=`<div class="fb h">💡 <b>Petunjuk:</b> ${L[S.c].q[S.i][3]}</div>`}
+const GOOD=["Hebat, kamu jago sekali!","Keren! Logikamu tajam!","Mantap, terus semangat!","Tepat sekali, petualang!"],TRY=["Tidak apa-apa, coba lagi ya!","Hampir! Kesalahan adalah bagian dari belajar.","Jangan menyerah, kamu pasti bisa!"];
+function pick(x){const q=L[S.c].q[S.i],b=document.querySelectorAll(".opt")[x];if(S.o[x]==q[1]){snd("ok");setTimeout(()=>snd("pts"),400);fly("⭐");S.pts+=20;S.ok++;if(!S.tried)S.ft[S.c]++;document.querySelectorAll(".opt").forEach(e=>e.disabled=true);b.classList.add("good");$("hb").style.display="none";$("fb").innerHTML=`<div class="fb g">🎉 <b>${GOOD[Math.floor(Math.random()*4)]} +20 poin</b><br><b>Pembahasan:</b><br>${q[4]}</div><p style="text-align:center"><button class="btn" onclick="next()">${S.i<4?"Soal Berikutnya ➡":"Selesaikan Level 🏁"}</button></p>`}else{snd("bad");S.bad++;S.tried=true;b.classList.add("wrong");b.disabled=true;$("fb").innerHTML=`<div class="fb r">😅 <b>${TRY[Math.floor(Math.random()*3)]}</b><br><b>Penjelasan:</b> ${q[3]} Pilih jawaban lain.</div>`}hud()}
+function next(){if(S.i<4){S.i++;ask()}else finish()}
+function finish(){const k=S.c;S.done.push(k);S.open=Math.max(S.open,k+1);S.mode="f";hud();snd("lvl");fly("💎");if(k==4)return win();$("app").innerHTML=`<div class="card"><h2 style="text-align:center">🎊 Level ${k+1} Selesai!</h2><div class="badge">💎</div><p style="text-align:center">Kamu mendapat <b>${L[k].k}</b>!<br>Benar pada percobaan pertama: ${S.ft[k]} dari 5 soal.</p><p style="text-align:center"><button class="btn" onclick="world()">Lanjut Menjelajah 🗺️</button></p></div>`}
+function win(){const tot=S.ft.reduce((a,b)=>a+b,0),pc=Math.round(tot/25*100),pr=pc>=90?["Master Kombinatoria","👑"]:pc>=75?["Ahli Pencacahan","🏆"]:pc>=50?["Penjelajah","🧭"]:["Pemula","🌱"];scene(4);$("app").innerHTML=`<div class="card"><h2 style="text-align:center">🎆 SELAMAT! KRISTAL LOGIKA KEMBALI UTUH! 🎆</h2><p style="text-align:center">👑 <b>Raja Kombinatoria:</b> “Terima kasih, pahlawan! Negeri Kombinatoria selamat berkat kecerdasanmu!”</p><div class="hero">${pr[1]}</div><h2 style="text-align:center">Predikat: ${pr[0]}</h2><div class="stat"><div><b>${S.pts}</b>Total Skor</div><div><b>${S.done.length}/5</b>Kristal 💎</div><div><b>${pc}%</b>Benar di percobaan pertama</div><div><b>${S.bad}</b>Salah menjawab</div></div><h3>📊 Evaluasi Akhir per Materi</h3><p>${L.map((l,k)=>`${l.e} ${l.n}: ${S.ft[k]}/5 ${S.ft[k]<4?"→ perlu diulang materi ini":"✔ paham"}`).join("<br>")}</p><p style="text-align:center"><button class="btn" onclick="again()">🔄 Main dari Awal</button></p></div>`;for(let k=0;k<4;k++)setTimeout(()=>fly(["🎉","⭐","💎","🎊"][k]),k*400)}
+function again(){Object.assign(S,{pts:0,ok:0,bad:0,open:0,done:[],ft:[0,0,0,0,0],c:0,i:0,x:0,y:2});title()}
+title();
+</script>
+</body>
+</html>
